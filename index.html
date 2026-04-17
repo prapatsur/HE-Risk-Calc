@@ -20,7 +20,7 @@
         }
     </style>
 </head>
-<body class="h-screen flex flex-col md:overflow-hidden text-gray-800">
+<body class="min-h-screen md:h-screen flex flex-col md:overflow-hidden text-gray-800">
 
     <!-- Header -->
     <header class="bg-blue-900 text-white p-4 shadow-md flex-shrink-0">
@@ -30,10 +30,10 @@
     </header>
 
     <!-- Main Content -->
-    <main class="container mx-auto flex-grow flex flex-col md:flex-row p-4 gap-6 h-full overflow-y-auto md:overflow-hidden">
+    <main class="container mx-auto flex-grow flex flex-col md:flex-row p-4 gap-6 md:h-full md:overflow-hidden">
         
         <!-- Left Panel: Input Form -->
-        <div class="w-full md:w-1/3 bg-white p-5 rounded-xl shadow-lg flex flex-col h-full overflow-y-auto">
+        <div class="w-full md:w-1/3 bg-white p-5 rounded-xl shadow-lg flex flex-col md:h-full md:overflow-y-auto">
             <h2 class="text-lg font-semibold mb-3 text-blue-900 border-b pb-2">Patient Information</h2>
             
             <div id="error-message" class="hidden mb-3 p-2 bg-red-100 text-red-700 rounded-lg text-sm"></div>
@@ -97,13 +97,13 @@
                     Calculate Risk
                 </button>
                 <p class="text-center text-xs text-gray-400">
-                    v1.0.0 &bull; For informational use
+                    v1.0.1 &bull; For informational use
                 </p>
             </div>
         </div>
 
         <!-- Right Panel: Explanation and Result -->
-        <div class="w-full md:w-2/3 bg-white rounded-xl shadow-lg flex flex-col h-full">
+        <div class="w-full md:w-2/3 bg-white rounded-xl shadow-lg flex flex-col md:h-full">
             <div class="p-6 border-b bg-gray-50 rounded-t-xl">
                 <h2 class="text-xl font-semibold text-gray-800">Calculation Explanation & Result</h2>
             </div>
@@ -353,6 +353,11 @@
 
                 </div>
             `;
+
+            // On mobile, auto-scroll to the results panel after calculating
+            if (window.innerWidth < 768) {
+                resultsPanel.parentElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
     </script>
 </body>
